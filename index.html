@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Ethan Dunn — UGC Portfolio</title>
+  <meta name="description" content="UGC portfolio of Ethan Dunn. Short-form videos made start to finish: script, film, edit. 50K+ views in 30 days for Whop, 40+ paid UGC videos past 1K views.">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="canonical" href="https://ethandunn-ugc.vercel.app/">
+
+  <!-- Link previews in DMs, iMessage, email, LinkedIn -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ethan Dunn">
+  <meta property="og:title" content="Ethan Dunn — UGC Portfolio">
+  <meta property="og:description" content="Short-form videos that get views, made start to finish by me: script, film, edit.">
+  <meta property="og:url" content="https://ethandunn-ugc.vercel.app/">
+  <meta property="og:image" content="https://ethandunn-ugc.vercel.app/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ethan Dunn, UGC Creator">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="256x256" href="assets/favicon.png">
+  <link rel="shortcut icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    /* Motion on unless the visitor asked for less. If motion.js never runs
+       (blocked, offline), drop the class so nothing stays hidden. */
+    (function () {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var d = document.documentElement;
+      d.classList.add('motion');
+      setTimeout(function () { if (!window.__motion) d.classList.remove('motion'); }, 2500);
+    })();
+  </script>
+  <link rel="modulepreload" href="assets/js/motion-mini-11.18.2.js">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <span class="scroll-sentinel" aria-hidden="true"></span>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#top" class="brand" aria-label="Ethan Dunn, back to top">
+        <img src="assets/logo-mark-black.png" alt="" width="28" height="28">
+        <span class="brand-name">Ethan Dunn</span><span class="brand-tag">UGC</span>
+      </a>
+      <a class="nav-cta" href="mailto:ethanjudgedunn10@gmail.com?subject=UGC%20videos">Work with me</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- 1. Hero -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">UGC Portfolio</p>
+          <h1 id="hero-title">
+            <span>Ethan Dunn</span>
+            <span class="sr-only"> — </span>
+            <span>UGC Creator</span>
+          </h1>
+          <p class="hero-sub">Short-form videos that get views, made start to finish by me: script, film, edit.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#videos">See my videos</a>
+            <a class="btn btn--ghost" href="mailto:ethanjudgedunn10@gmail.com?subject=UGC%20videos">Work with me</a>
+          </div>
+        </div>
+        <figure class="hero-photo">
+          <img src="assets/me.jpg" alt="Ethan Dunn" width="768" height="1024" fetchpriority="high">
+        </figure>
+      </div>
+    </section>
+
+    <div class="marquee">
+      <p class="sr-only">Script. Film. Edit. Test hooks.</p>
+      <div class="marquee-track" aria-hidden="true"><span class="marquee-group"><span>SCRIPT &bull; FILM &bull; EDIT &bull; TEST HOOKS &bull;</span><span>SCRIPT &bull; FILM &bull; EDIT &bull; TEST HOOKS &bull;</span><span>SCRIPT &bull; FILM &bull; EDIT &bull; TEST HOOKS &bull;</span><span>SCRIPT &bull; FILM &bull; EDIT &bull; TEST HOOKS &bull;</span><span>SCRIPT &bull; FILM &bull; EDIT &bull; TEST HOOKS &bull;</span></span><span class="marquee-group"><span>SCRIPT &bull; FILM &bull; EDIT &bull; TEST HOOKS &bull;</span><span>SCRIPT &bull; FILM &bull; EDIT &bull; TEST HOOKS &bull;</span><span>SCRIPT &bull; FILM &bull; EDIT &bull; TEST HOOKS &bull;</span><span>SCRIPT &bull; FILM &bull; EDIT &bull; TEST HOOKS &bull;</span><span>SCRIPT &bull; FILM &bull; EDIT &bull; TEST HOOKS &bull;</span></span></div>
+    </div>
+
+    <!-- 2. Stats (numbers count up) -->
+    <section class="proof" aria-label="By the numbers">
+      <ul class="wrap">
+        <li><strong>50K+</strong> views in 30 days for Whop</li>
+        <li><strong>40+</strong> paid UGC videos past 1K views</li>
+        <li><strong>6.2K+</strong> Instagram followers on my main account</li>
+        <li><strong>200K+</strong> views on my top reel (main account)</li>
+      </ul>
+    </section>
+
+    <!-- 3. Videos (rendered from videos.js) -->
+    <section class="section" id="videos" aria-labelledby="videos-title">
+      <div class="wrap">
+        <p class="section-label">Videos</p>
+        <h2 class="section-title" id="videos-title">Some of my UGC videos</h2>
+        <p class="section-note">More on my UGC Instagram, <a class="text-inline" href="https://instagram.com/officialethandunn" target="_blank" rel="noopener">@officialethandunn</a>.</p>
+        <ul class="videos" id="video-list"></ul>
+        <noscript><p>Watch them on <a href="https://instagram.com/officialethandunn">Instagram</a>.</p></noscript>
+      </div>
+    </section>
+
+    <!-- 4. Experience -->
+    <section class="section" id="experience" aria-labelledby="exp-title">
+      <div class="wrap">
+        <p class="section-label">Experience</p>
+        <h2 class="section-title" id="exp-title">Where I&rsquo;ve done it</h2>
+        <ul class="highlights">
+          <li>
+            <div>
+              <span class="hl-title">Whop &middot; Paid UGC creator</span>
+              <span class="hl-detail">Generated 50K+ views in 30 days. Made and posted 40+ paid UGC reels that passed 1K views each. Did all the scripting, filming and editing myself, and tested hooks, music and versions to find what got views.</span>
+            </div>
+            <time datetime="2026-10">Oct&ndash;Nov 2026</time>
+          </li>
+          <li>
+            <div>
+              <span class="hl-title">My own content</span>
+              <span class="hl-detail">6.2K+ followers on my main account, <a class="text-inline" href="https://instagram.com/ethan.j.dunn" target="_blank" rel="noopener">@ethan.j.dunn</a>. Top reel: 200K+ views.</span>
+            </div>
+            <time datetime="2026-09">Since Sept 2026</time>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. What I do -->
+    <section class="section" id="what" aria-labelledby="what-title">
+      <div class="wrap">
+        <p class="section-label">What I do</p>
+        <h2 class="section-title" id="what-title">What you get</h2>
+        <div class="do-grid">
+          <article class="card do-card">
+            <span class="do-num">01</span>
+            <h3>Hook testing</h3>
+            <p>Lots of versions of the same video with different hooks, so you find the winner fast.</p>
+          </article>
+          <article class="card do-card">
+            <span class="do-num">02</span>
+            <h3>Full edit in-house</h3>
+            <p>Captions, sound design, graphics and pacing. All done by me.</p>
+          </article>
+          <article class="card do-card">
+            <span class="do-num">03</span>
+            <h3>High volume</h3>
+            <p>I can turn out several versions a day.</p>
+          </article>
+          <article class="card do-card">
+            <span class="do-num">04</span>
+            <h3>Real, not salesy</h3>
+            <p>Videos feel like normal posts, not ads.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. How it works -->
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <p class="section-label">How it works</p>
+        <h2 class="section-title" id="how-title">Three steps</h2>
+        <ol class="how">
+          <li class="reveal"><span class="how-num">1</span><div><h3>You send the brief</h3><p>What the product is and who it&rsquo;s for.</p></div></li>
+          <li class="reveal"><span class="how-num">2</span><div><h3>I script and film it</h3><p>Then edit it, with a few hook versions.</p></div></li>
+          <li class="reveal"><span class="how-num">3</span><div><h3>I post it</h3><p>Ready to go up, with the best hook first.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 7. CTA -->
+    <section class="section cta" id="contact" aria-labelledby="cta-title">
+      <div class="wrap">
+        <div class="card cta-card">
+          <h2 id="cta-title">Want videos like these for your brand?</h2>
+          <div class="hero-actions">
+            <a class="btn btn--light" href="mailto:ethanjudgedunn10@gmail.com?subject=UGC%20videos">Email me</a>
+            <a class="btn btn--outline-light" href="https://instagram.com/officialethandunn" target="_blank" rel="noopener">See my UGC Instagram <span aria-hidden="true">&#8599;</span></a>
+          </div>
+          <a class="mail-link" href="mailto:ethanjudgedunn10@gmail.com?subject=UGC%20videos">ethanjudgedunn10@gmail.com</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span class="footer-brand">
+        <img src="assets/logo-mark-white.png" alt="" width="32" height="32">
+        Not Dunn Yet.
+      </span>
+      <nav class="footer-nav" aria-label="Footer">
+        <div class="footer-group">
+          <h2 class="footer-heading">Follow</h2>
+          <ul>
+            <li><a href="https://instagram.com/officialethandunn" target="_blank" rel="noopener">UGC Instagram</a></li>
+            <li><a href="https://instagram.com/ethan.j.dunn" target="_blank" rel="noopener">Main Instagram</a></li>
+            <li><a href="https://youtube.com/@ethan_dunn" target="_blank" rel="noopener">YouTube</a></li>
+            <li><a href="https://www.linkedin.com/in/ethandunnofficial" target="_blank" rel="noopener">LinkedIn</a></li>
+          </ul>
+        </div>
+        <div class="footer-group">
+          <h2 class="footer-heading">More</h2>
+          <ul>
+            <li><a href="https://ethanjdunn.vercel.app" target="_blank" rel="noopener">Main portfolio</a></li>
+            <li><a href="mailto:ethanjudgedunn10@gmail.com?subject=UGC%20videos">Email</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="videos.js"></script>
+  <script src="main.js"></script>
+  <script type="module" src="motion.js"></script>
+</body>
+</html>

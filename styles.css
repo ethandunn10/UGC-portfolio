@@ -1,0 +1,535 @@
+/* Black and white only. Two colors, one font. */
+:root {
+  --black: #000000;
+  --white: #FFFFFF;
+  --pad: 24px;
+  --max: 1240px;
+  --section: 128px;
+  --line: #E6E6E6;   /* light gray: borders on the nav bar and dropdowns */
+  --muted: #666666;  /* gray: secondary text (5.7:1 on white) */
+  --header-h: 72px;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--black);
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+a { color: inherit; }
+
+h1, h2, h3 {
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+p { margin: 0; }
+
+:focus-visible { outline: 2px solid var(--black); outline-offset: 3px; }
+
+.wrap {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--black);
+  color: var(--white);
+  padding: 12px 16px;
+  z-index: 100;
+}
+.skip:focus { left: 16px; top: 16px; }
+
+/* ---------- Header ---------- */
+/* Transparent at the top; white, thin border and blur once scrolled.
+   The fill lives on ::before so the header itself never gets a
+   backdrop-filter (that would trap the fixed phone menu inside it). */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(255, 255, 255, 0);
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.2s, border-color 0.2s;
+  pointer-events: none;
+}
+.site-header.is-scrolled::before {
+  background: rgba(255, 255, 255, 0.85);
+  border-bottom-color: var(--line);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  backdrop-filter: saturate(180%) blur(12px);
+}
+.nav-open .site-header::before { background: var(--white); border-bottom-color: var(--line); }
+.scroll-sentinel { position: absolute; top: 0; left: 0; width: 1px; height: 8px; pointer-events: none; }
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: var(--header-h);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+.brand img { width: 28px; height: 28px; }
+/* the logo is the way home: underline the name on hover so that reads */
+.brand-name {
+  text-decoration: underline 2px transparent;
+  text-underline-offset: 5px;
+  transition: text-decoration-color 0.2s;
+}
+.brand:hover .brand-name,
+.brand:focus-visible .brand-name { text-decoration-color: currentColor; }
+
+/* ---------- Header button ---------- */
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 18px;
+  border: 2px solid var(--black);
+  border-radius: 10px;
+  background: var(--black);
+  color: var(--white);
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+.nav-cta:hover { background: var(--white); color: var(--black); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 24px;
+  border: 2px solid var(--black);
+  background: var(--black);
+  color: var(--white);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.btn:hover { background: var(--white); color: var(--black); }
+.btn--ghost { background: var(--white); color: var(--black); }
+.btn--ghost:hover { background: var(--black); color: var(--white); }
+
+/* ---------- Sections ---------- */
+.section { padding: var(--section) 0; border-top: 1px solid var(--black); }
+.section-label {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 20px;
+}
+.section-title {
+  font-size: clamp(36px, 5vw, 56px);
+  margin-bottom: 56px;
+}
+
+/* ---------- Hero ---------- */
+.hero { padding: 96px 0 var(--section); }
+.hero .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: 56px;
+  align-items: center;
+}
+.hero h1 {
+  font-size: clamp(40px, 5vw, 70px);
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+.hero h1 span { display: block; }
+@media (min-width: 761px) { .hero h1 span { white-space: nowrap; } }
+.hero-sub {
+  margin-top: 32px;
+  font-size: 21px;
+  max-width: 30ch;
+}
+.hero-actions { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 16px; }
+.hero-photo {
+  position: relative;
+  margin: 0;
+  border: 2px solid var(--black);
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+}
+/* Crop: bottom edge stops at the knees, sides trimmed so the frame is tall.
+   Tuned for assets/me.jpg (768x1024); retune if the photo changes. */
+.hero-photo img {
+  position: absolute;
+  top: 0;
+  left: -26%;
+  height: 120%;
+  width: auto;
+  max-width: none;
+}
+
+/* ---------- Proof bar ---------- */
+.proof { border-top: 1px solid var(--black); border-bottom: 1px solid var(--black); }
+.proof ul {
+  list-style: none;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.proof li {
+  padding: 32px 24px;
+  font-size: 17px;
+  text-align: center;
+  border-left: 1px solid var(--black);
+}
+.proof li:first-child { border-left: 0; }
+.proof strong { font-variant-numeric: tabular-nums; display: block; font-weight: 800; font-size: 32px; letter-spacing: -0.03em; line-height: 1.1; }
+
+/* ---------- Cards ---------- */
+.card {
+  border: 2px solid var(--black);
+  padding: 48px;
+}
+
+/* ---------- Timeline ---------- */
+.highlights { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--black); }
+.highlights li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 32px;
+  padding: 28px 0;
+  border-top: 1px solid var(--black);
+  align-items: baseline;
+}
+.hl-title { font-weight: 800; font-size: 21px; letter-spacing: -0.02em; display: block; }
+.hl-detail { display: block; margin-top: 4px; }
+.highlights time { font-size: 16px; white-space: nowrap; text-align: right; }
+
+/* ---------- Footer ---------- */
+.site-footer { background: var(--black); color: var(--white); padding: 72px 0 64px; }
+.site-footer :focus-visible { outline-color: var(--white); }
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+.footer-brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
+.footer-brand img { width: 32px; height: 32px; }
+.footer-nav { display: grid; grid-template-columns: repeat(3, auto); gap: 32px 72px; }
+.footer-heading {
+  margin: 0 0 16px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: #A3A3A3;
+}
+.footer-group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.footer-group a { padding: 2px 0; font-size: 16px; }
+
+/* ---------- Motion ---------- */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Hidden until motion.js plays them in. Only applies with the "motion"
+   class, which reduced-motion visitors (and failed loads) never keep. */
+.motion .hero h1 span,
+.motion .hero-sub,
+.motion .hero-actions,
+.motion .hero-photo,
+.motion .marquee,
+.motion .about-body,
+.motion .about-hero h1,
+.motion .site-header,
+.motion .eyebrow,
+.motion .section-label,
+.motion .section-title,
+.motion .card,
+.motion .highlights li,
+.motion .about-short p,
+.motion .text-link,
+.motion .proof li,
+.motion .log li,
+.motion .site-footer .wrap > *,
+.motion .reveal { opacity: 0; }
+.motion .is-in { opacity: 1 !important; }
+
+/* Sliding underline: grows from the left on hover / keyboard focus */
+.footer-group a,
+.text-link,
+.mail-link {
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0 2px;
+  transition: background-size 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.footer-group a:hover, .footer-group a:focus-visible, .footer-group a[aria-current="page"],
+.text-link:hover, .text-link:focus-visible,
+.mail-link:hover, .mail-link:focus-visible { background-size: 100% 2px; }
+
+/* Cards lift, their image scales. Real pointers only, so taps on a phone
+   never leave a card stuck up. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card {
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 4px 0 var(--black); }
+  .card img { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+  .card:hover img { transform: scale(1.03); }
+}
+
+/* Marquee strip under the hero */
+.marquee {
+  overflow: hidden;
+  background: var(--black);
+  color: var(--white);
+  border-top: 1px solid var(--black);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 50s linear infinite;
+  will-change: transform;
+}
+.marquee.is-paused .marquee-track { animation-play-state: paused; }
+.marquee-group { display: flex; flex: none; }
+.marquee-group span {
+  padding: 16px 0 16px 0.6em;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
+
+/* =====================================================================
+   UGC page only (everything above is copied from the main portfolio)
+   ===================================================================== */
+
+/* the header's only link is the button; keep it compact on phones */
+.site-header .nav-cta { flex: none; }
+.hero h1 span:not(.sr-only) { display: block; }
+
+/* stat that hasn't been filled in yet: obvious on purpose */
+.todo {
+  display: inline-block;
+  padding: 0 10px;
+  border: 2px dashed var(--black);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.proof strong.todo { display: table; margin: 0 auto 8px; font-size: 24px; }
+
+/* ---------- Videos ---------- */
+.videos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 360px));
+  justify-content: center;
+  gap: 32px;
+}
+.video { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.video-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid var(--black);
+  border-radius: 16px;
+  background: #F4F4F4;
+  cursor: pointer;
+}
+.video-frame img { width: 100%; height: 100%; object-fit: cover; }
+/* the embed sizes itself (Instagram reports its height); start near 9:16 + its header/footer */
+.video-frame.is-embed { aspect-ratio: auto; height: auto; min-height: 0; background: var(--white); cursor: auto; }
+.video-frame.is-embed iframe { display: block; width: 100%; height: 100%; min-height: 560px; border: 0; }
+.reel-play {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  margin: -34px 0 0 -34px;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--black);
+  border: 2px solid var(--black);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.reel-play .icon { margin-left: 3px; fill: currentColor; }
+.video-frame:hover .reel-play, .video-frame:focus-visible .reel-play { transform: scale(1.08); }
+.video-meta { display: grid; gap: 6px; }
+.video-views { font-size: 17px; }
+.video-views strong { font-size: 28px; letter-spacing: -0.03em; margin-right: 4px; }
+.video-views strong.todo { font-size: 20px; }
+.video-text { font-size: 17px; }
+.reel-ig { justify-self: start; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+.text-inline { font-weight: 800; text-underline-offset: 3px; }
+
+/* ---------- What I do ---------- */
+.do-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.do-card { display: flex; flex-direction: column; gap: 12px; padding: 36px 28px; }
+.do-num { font-size: 14px; letter-spacing: 0.12em; font-weight: 600; }
+.do-card h3 { font-size: 24px; letter-spacing: -0.025em; margin-top: 12px; }
+.do-card p { font-size: 17px; }
+
+/* ---------- How it works ---------- */
+.how { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; counter-reset: none; }
+.how li { display: flex; flex-direction: column; gap: 20px; padding-top: 24px; border-top: 2px solid var(--black); }
+.how-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--black);
+  color: var(--white);
+  font-weight: 800;
+  font-size: 20px;
+}
+.how h3 { font-size: 24px; letter-spacing: -0.025em; }
+.how p { margin-top: 8px; font-size: 17px; }
+
+/* ---------- CTA ---------- */
+.cta-card { background: var(--black); color: var(--white); padding: 64px 56px; }
+.cta-card :focus-visible { outline-color: var(--white); }
+.cta-card h2 { font-size: clamp(36px, 5vw, 60px); letter-spacing: -0.04em; max-width: 16ch; }
+.cta-card .hero-actions { margin-top: 40px; }
+.cta-card .mail-link { display: inline-block; margin-top: 28px; }
+.btn--light { background: var(--white); color: var(--black); border-color: var(--white); }
+.btn--light:hover { background: var(--black); color: var(--white); }
+.btn--outline-light { background: transparent; color: var(--white); border-color: var(--white); }
+.btn--outline-light:hover { background: var(--white); color: var(--black); }
+/* the black card already has weight; lift without the black shadow */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .cta-card:hover { box-shadow: 0 4px 0 #BDBDBD; }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 960px) {
+  :root { --section: 96px; }
+  .proof ul { grid-template-columns: repeat(2, 1fr); }
+  .proof li:nth-child(3) { border-left: 0; }
+  .proof li:nth-child(n+3) { border-top: 1px solid var(--black); }
+  .do-grid { grid-template-columns: repeat(2, 1fr); }
+  .videos { gap: 20px; }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 760px) {
+  :root { --pad: 16px; --section: 72px; --header-h: 64px; }
+  body { font-size: 17px; }
+
+  .site-header .nav-cta { min-height: 40px; padding: 0 14px; font-size: 14px; }
+
+  .hero { padding: 40px 0 var(--section); }
+  .hero .wrap { grid-template-columns: 1fr; gap: 40px; }
+  .hero h1 { font-size: clamp(44px, 13vw, 64px); }
+  .hero-photo { max-width: 480px; }
+  .hero-sub { font-size: 19px; margin-top: 24px; }
+  .hero-actions { flex-direction: column; margin-top: 32px; }
+  .hero-actions .btn { width: 100%; }
+
+  .proof ul { grid-template-columns: 1fr 1fr; padding: 0; }
+  .proof li { padding: 24px 12px; font-size: 15px; }
+  .proof strong { font-size: 28px; }
+  .proof strong.todo { font-size: 18px; }
+
+  .card { padding: 32px 24px; }
+  .section-title { margin-bottom: 40px; }
+
+  .videos { grid-template-columns: minmax(0, 1fr); gap: 48px; max-width: 400px; margin: 0 auto; }
+
+  .highlights li { grid-template-columns: 1fr; gap: 8px; }
+  .highlights time { text-align: left; order: -1; font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; }
+
+  .do-grid { grid-template-columns: 1fr; gap: 16px; }
+  .do-card { padding: 28px 24px; }
+  .do-card h3 { margin-top: 4px; }
+
+  .how { grid-template-columns: 1fr; gap: 32px; }
+  .how li { flex-direction: row; gap: 20px; }
+  .how-num { flex: none; width: 44px; height: 44px; font-size: 18px; }
+
+  .cta-card { padding: 40px 24px; }
+
+  .footer-inner { flex-direction: column; }
+  .footer-nav { grid-template-columns: repeat(2, auto); gap: 32px 56px; }
+}
+
+/* "UGC Portfolio" label above the name, and the small UGC tag in the header */
+.eyebrow { display: inline-block; margin-bottom: 20px; padding: 6px 14px; border: 2px solid var(--black); font-size: 14px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+.brand-tag { margin-left: 2px; padding: 2px 8px; background: var(--black); color: var(--white); font-size: 12px; letter-spacing: 0.1em; }
+.section-note { margin: -32px 0 40px; font-size: 18px; }
+@media (max-width: 760px) { .section-note { margin: -24px 0 32px; } }
